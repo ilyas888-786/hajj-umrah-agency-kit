@@ -1,0 +1,14 @@
+{
+  "bookings": [
+    { "id": "demo-1", "name": "Ahmed Family (demo)", "package": "Umrah 21 Nights", "agent": "City Travels (demo)", "seats": 4, "total": 1200000, "paid": 700000 },
+    { "id": "demo-2", "name": "Fatima Group (demo)", "package": "Hajj Economy", "agent": "City Travels (demo)", "seats": 10, "total": 8500000, "paid": 8500000 },
+    { "id": "demo-3", "name": "Bilal Ahmed (demo)", "package": "Umrah Ramadan", "agent": "", "seats": 2, "total": 900000, "paid": 0 }
+  ],
+  "payments": [
+    { "id": "demo-p1", "bookingId": "demo-1", "amount": 700000, "date": "2026-12-01", "method": "Bank transfer", "reference": "DEMO-TXN-001" },
+    { "id": "demo-p2", "bookingId": "demo-2", "amount": 8500000, "date": "2026-12-05", "method": "Bank transfer", "reference": "DEMO-TXN-002" }
+  ],
+  "flights": [
+    { "id": "demo-f1", "flightNo": "DEMO-701", "from": "Lahore", "to": "Jeddah", "date": "2027-01-15", "passengers": 24 }
+  ]
+}

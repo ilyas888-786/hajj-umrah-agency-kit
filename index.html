@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hajj/Umrah Agency Kit — Free Starter Kit</title>
+<meta name="description" content="Free open-source starter kit for Hajj and Umrah travel agencies: bookings, agents, payments, receipts and flights. Runs in your browser, no server needed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">✦</span> Hajj/Umrah Agency Kit</div>
+  <div class="tagline">Free starter kit for travel agencies</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button data-tab="dashboard" class="active">Dashboard</button>
+  <button data-tab="bookings">Bookings</button>
+  <button data-tab="agents">Agents</button>
+  <button data-tab="payments">Payments</button>
+  <button data-tab="flights">Flights</button>
+</nav>
+
+<main>
+  <section id="tab-dashboard" class="tab active">
+    <div class="cards">
+      <div class="card"><div class="kpi-label">Total bookings</div><div class="kpi" id="kpi-bookings">0</div></div>
+      <div class="card"><div class="kpi-label">Total seats</div><div class="kpi" id="kpi-seats">0</div></div>
+      <div class="card"><div class="kpi-label">Total billed</div><div class="kpi" id="kpi-billed">0</div></div>
+      <div class="card"><div class="kpi-label">Received</div><div class="kpi good" id="kpi-received">0</div></div>
+      <div class="card"><div class="kpi-label">Balance remaining</div><div class="kpi warn" id="kpi-balance">0</div></div>
+      <div class="card"><div class="kpi-label">Recovery</div><div class="kpi" id="kpi-recovery">0%</div></div>
+    </div>
+    <div class="panel">
+      <h2>Quick start</h2>
+      <ol>
+        <li>Add a booking in the <strong>Bookings</strong> tab.</li>
+        <li>Record payments in the <strong>Payments</strong> tab — balances update automatically.</li>
+        <li>Print a receipt from any payment row.</li>
+        <li>Your data is saved only in this browser (localStorage). Export a backup regularly.</li>
+      </ol>
+      <div class="row">
+        <button id="btn-sample" class="btn gold">Load sample data</button>
+        <button id="btn-export" class="btn">Export backup (JSON)</button>
+        <label class="btn file-btn">Import backup<input type="file" id="file-import" accept=".json,application/json" hidden></label>
+        <button id="btn-clear" class="btn danger">Clear all data</button>
+      </div>
+      <p class="note">Demo / starter kit only. It is not connected to any real company system. Sample names and amounts are fictional.</p>
+    </div>
+  </section>
+
+  <section id="tab-bookings" class="tab">
+    <form id="form-booking" class="panel form">
+      <h2>Add booking</h2>
+      <div class="grid">
+        <label>Pilgrim / group name<input name="name" required placeholder="e.g. Ahmed Family"></label>
+        <label>Package<input name="package" placeholder="e.g. Umrah 21 Nights"></label>
+        <label>Agent<input name="agent" placeholder="e.g. City Travels"></label>
+        <label>Seats<input name="seats" type="number" min="1" value="1" required></label>
+        <label>Total amount<input name="total" type="number" min="0" step="any" required></label>
+        <label>Paid so far<input name="paid" type="number" min="0" step="any" value="0"></label>
+      </div>
+      <button class="btn gold" type="submit">Add booking</button>
+    </form>
+    <div class="panel"><h2>Bookings</h2><div class="table-wrap"><table id="table-bookings"></table></div></div>
+  </section>
+
+  <section id="tab-agents" class="tab">
+    <div class="panel"><h2>Agents (from bookings)</h2><div class="table-wrap"><table id="table-agents"></table></div>
+    <p class="note">Agent balances are calculated automatically from bookings linked to each agent name.</p></div>
+  </section>
+
+  <section id="tab-payments" class="tab">
+    <form id="form-payment" class="panel form">
+      <h2>Record payment</h2>
+      <div class="grid">
+        <label>Booking<select name="bookingId" id="payment-booking" required></select></label>
+        <label>Amount<input name="amount" type="number" min="1" step="any" required></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Method<select name="method"><option>Bank transfer</option><option>Cash</option><option>Cheque</option><option>Card</option><option>Other</option></select></label>
+        <label>Reference<input name="reference" placeholder="e.g. TXN-12345"></label>
+      </div>
+      <button class="btn gold" type="submit">Record payment</button>
+    </form>
+    <div class="panel"><h2>Payments / receipts</h2><div class="table-wrap"><table id="table-payments"></table></div></div>
+  </section>
+
+  <section id="tab-flights" class="tab">
+    <form id="form-flight" class="panel form">
+      <h2>Add flight</h2>
+      <div class="grid">
+        <label>Flight no.<input name="flightNo" required placeholder="e.g. SV-701"></label>
+        <label>From<input name="from" placeholder="e.g. Lahore"></label>
+        <label>To<input name="to" placeholder="e.g. Jeddah"></label>
+        <label>Date<input name="date" type="date"></label>
+        <label>Passengers<input name="passengers" type="number" min="0" value="0"></label>
+      </div>
+      <button class="btn gold" type="submit">Add flight</button>
+    </form>
+    <div class="panel"><h2>Flights</h2><div class="table-wrap"><table id="table-flights"></table></div></div>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://zkshajj.com" target="_blank" rel="noopener">ZKS Hajj</a> — visit
+  <a href="https://zkshajj.com" target="_blank" rel="noopener">zkshajj.com</a> for Hajj &amp; Umrah packages ·
+  <a href="https://zkshajj.com/portal/" target="_blank" rel="noopener">ZKS ERP portal</a> ·
+  <a href="https://wexara.io" target="_blank" rel="noopener">Wexara</a> ·
+  <a href="https://leads.wexara.io" target="_blank" rel="noopener">Wexara Leads</a></p>
+  <p class="note">Free &amp; open source (MIT). Demo data only — your data never leaves your browser.</p>
+</footer>
+
+<div id="receipt-modal" class="modal" hidden>
+  <div class="modal-box">
+    <div id="receipt-body"></div>
+    <div class="row no-print">
+      <button class="btn gold" onclick="window.print()">Print receipt</button>
+      <button class="btn" id="receipt-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
