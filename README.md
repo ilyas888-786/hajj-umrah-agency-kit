@@ -4,7 +4,7 @@ A **free, open-source starter kit** for Hajj and Umrah travel agencies anywhere 
 Bookings, agents, payments, printable receipts and flights — in one simple page that runs
 entirely in your browser. No server, no sign-up, no installation.
 
-> **Built by [ZKS Hajj](https://zkshajj.com)** — visit **[zkshajj.com](https://zkshajj.com)**
+> **Created by Muhammad Ilyas** · Built by [ZKS Hajj](https://zkshajj.com) — visit **[zkshajj.com](https://zkshajj.com)**
 > for Hajj & Umrah packages, and the **[ZKS ERP portal](https://zkshajj.com/portal/)**.
 > Also from our team: **[Wexara](https://wexara.io)** · **[Wexara Leads](https://leads.wexara.io)**.
 
@@ -66,4 +66,4 @@ mobile-friendly, and never include real customer data in examples — fictional 
 
 ---
 
-Built by **ZKS Hajj** · [zkshajj.com](https://zkshajj.com) · [ZKS ERP portal](https://zkshajj.com/portal/) · [Wexara](https://wexara.io) · [Wexara Leads](https://leads.wexara.io)
+Created by **Muhammad Ilyas** · Built by **ZKS Hajj** · [zkshajj.com](https://zkshajj.com) · [ZKS ERP portal](https://zkshajj.com/portal/) · [Wexara](https://wexara.io) · [Wexara Leads](https://leads.wexara.io)
