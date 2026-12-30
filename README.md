@@ -11,7 +11,7 @@ entirely in your browser. No server, no sign-up, no installation.
 ## Features
 
 - 📊 **Dashboard** — total bookings, seats, billed, received, balance remaining and recovery %
-- 🕋 **Bookings** — pilgrim/group name, package, agent, seats, total and paid, with automatic balance and paid / partial / unpaid status
+- 🕋 **Bookings** — pilgrim/group name, package, agent, seats, total and paid, with automatic balance, paid / partial / unpaid status, and search & status filter
 - 🤝 **Agents** — automatic per-agent balances calculated from their bookings
 - 💳 **Payments & receipts** — record payments against a booking and print a clean receipt
 - ✈️ **Flights** — simple flight list with passenger counts
@@ -46,7 +46,7 @@ proper system such as the [ZKS ERP portal](https://zkshajj.com/portal/).
 
 ## Roadmap
 
-- [ ] Search & filter bookings
+- [x] Search & filter bookings
 - [ ] Currency selector (PKR / SAR / USD / GBP …)
 - [ ] Urdu / Arabic interface toggle
 - [ ] Pilgrim document checklist (passport, visa, ticket)

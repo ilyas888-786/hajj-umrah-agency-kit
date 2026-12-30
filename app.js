@@ -22,6 +22,17 @@ function totals(bookings) {
   t.recovery = t.billed > 0 ? Math.round((t.received / t.billed) * 1000) / 10 : 0;
   return t;
 }
+function filterBookings(bookings, query, status) {
+  var q = String(query || "").trim().toLowerCase();
+  return bookings.filter(function (b) {
+    if (status && status !== "all" && statusOf(b) !== status) return false;
+    if (!q) return true;
+    var hay = [b.name, b.package, b.agent].map(function (v) {
+      return String(v || "").toLowerCase();
+    }).join(" ");
+    return hay.indexOf(q) !== -1;
+  });
+}
 function agentSummary(bookings) {
   var map = {};
   bookings.forEach(function (b) {
@@ -51,7 +62,7 @@ function sampleData() {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { balanceOf: balanceOf, statusOf: statusOf, totals: totals, agentSummary: agentSummary, sampleData: sampleData, money: money };
+  module.exports = { balanceOf: balanceOf, statusOf: statusOf, totals: totals, agentSummary: agentSummary, filterBookings: filterBookings, sampleData: sampleData, money: money };
 }
 
 if (typeof document !== "undefined") {
@@ -89,8 +100,13 @@ if (typeof document !== "undefined") {
     document.getElementById("kpi-balance").textContent = money(t.balance);
     document.getElementById("kpi-recovery").textContent = t.recovery + "%";
 
+    var searchEl = document.getElementById("booking-search");
+    var statusEl = document.getElementById("booking-status-filter");
+    var visibleBookings = filterBookings(state.bookings, searchEl ? searchEl.value : "", statusEl ? statusEl.value : "all");
+    var countEl = document.getElementById("booking-count");
+    if (countEl) countEl.textContent = "Showing " + visibleBookings.length + " of " + state.bookings.length + " booking(s).";
     var bh = "<tr><th>Name</th><th>Package</th><th>Agent</th><th class='num'>Seats</th><th class='num'>Total</th><th class='num'>Paid</th><th class='num'>Balance</th><th>Status</th><th></th></tr>";
-    state.bookings.forEach(function (b) {
+    visibleBookings.forEach(function (b) {
       var st = statusOf(b);
       bh += "<tr><td>" + esc(b.name) + "</td><td>" + esc(b.package) + "</td><td>" + esc(b.agent || "—") +
         "</td><td class='num'>" + num(b.seats) + "</td><td class='num'>" + money(b.total) +
@@ -98,7 +114,8 @@ if (typeof document !== "undefined") {
         "</td><td><span class='pill " + st + "'>" + st + "</span></td>" +
         "<td><button class='btn small danger' data-del-booking='" + esc(b.id) + "'>Delete</button></td></tr>";
     });
-    document.getElementById("table-bookings").innerHTML = state.bookings.length ? bh : bh + "<tr><td colspan='9'>No bookings yet.</td></tr>";
+    document.getElementById("table-bookings").innerHTML = visibleBookings.length ? bh :
+      bh + "<tr><td colspan='9'>" + (state.bookings.length ? "No bookings match your search." : "No bookings yet.") + "</td></tr>";
 
     var ah = "<tr><th>Agent</th><th class='num'>Bookings</th><th class='num'>Seats</th><th class='num'>Billed</th><th class='num'>Received</th><th class='num'>Balance</th></tr>";
     agentSummary(state.bookings).forEach(function (a) {
@@ -219,6 +236,11 @@ if (typeof document !== "undefined") {
       state = { bookings: d.bookings, payments: d.payments || [], flights: d.flights || [] };
       save(); render(); alert("Backup imported.");
     }).catch(function () { alert("Could not import that file."); });
+  });
+
+  ["booking-search", "booking-status-filter"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", render);
   });
 
   var dateInput = document.querySelector("#form-payment input[name=date]");
